@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TicTac Solutions Group — Building the systems Africa runs on</title>
+<meta name="description" content="TicTac Solutions Group is a multi-venture innovation company from Goma, DR Congo, delivering digital automation, logistics, impact tech and AI &amp; data solutions across Africa.">
+<meta name="theme-color" content="#070B14">
+<script>(function(){var t;try{t=localStorage.getItem('tictac-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)})();</script>
+<meta property="og:title" content="TicTac Solutions Group">
+<meta property="og:description" content="Digital automation, logistics, impact tech and AI &amp; data — built in Africa, for Africa.">
+<meta property="og:image" content="assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="assets/icons/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#070B14; --ink-2:#0C1220; --ink-3:#121A2C; --line:rgba(var(--fg-rgb),.09); --line-2:rgba(var(--fg-rgb),.16);
+  --sand:#F4EFE8; --muted:#A7AEBE; --dim:#8A93A6; --soft:#CDD2DC;
+  --fg-rgb:244,239,232; --bg-rgb:7,11,20;
+  --accent-text:#FF8A3D; --orange-ink:#FF6A13; --em-a:#FF6A13; --em-b:#FF8A3D; --em-c:#FFC59A;
+  --glow-orange:rgba(255,106,19,.16); --glow-navy:rgba(11,42,91,.65);
+  --orange:#FF6A13; --orange-2:#FF8A3D; --navy:#0B2A5B; --blue:#3B8BFF; --teal:#19C39C; --violet:#B48CFF;
+  --display:'Unbounded',system-ui,sans-serif; --body:'Manrope',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  --r:18px; --max:1240px;
+  color-scheme:dark;
+}
+[data-theme=light]{
+  --ink:#F7F3EC; --ink-2:#EFE8DC; --ink-3:#E6DECF;
+  --line:rgba(11,22,48,.10); --line-2:rgba(11,22,48,.18);
+  --sand:#0B1630; --muted:#4A5468; --dim:#5B6475; --soft:#2E3850;
+  --fg-rgb:11,22,48; --bg-rgb:247,243,236;
+  --blue:#1F5FD1; --teal:#08705A; --violet:#6B3FCB;
+  --accent-text:#A93D08; --orange-ink:#A93D08; --em-a:#A93D08; --em-b:#C2470A; --em-c:#D2500A;
+  --glow-orange:rgba(255,106,19,.12); --glow-navy:rgba(59,139,255,.10);
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--sand);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--orange);color:var(--ink)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--accent-text)}
+.eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.02em;line-height:1.05}
+h2{font-size:clamp(34px,4.6vw,60px)}
+.lead{color:var(--muted);font-size:clamp(17px,1.4vw,20px);max-width:620px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:700;font-size:15px;transition:transform .25s,background .25s,border-color .25s,color .25s;border:1px solid transparent;cursor:pointer;font-family:var(--body)}
+.btn-primary{background:var(--orange);color:#160800}
+.btn-primary:hover{background:var(--orange-2);transform:translateY(-2px)}
+.btn-ghost{border-color:var(--line-2);color:var(--sand)}
+.btn-ghost:hover{border-color:var(--sand);transform:translateY(-2px)}
+.btn svg{width:16px;height:16px}
+section{position:relative}
+.section{padding:140px 0}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:64px}
+.sec-head h2{margin-top:18px}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(var(--bg-rgb),.78);backdrop-filter:blur(18px) saturate(1.4);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:40px;width:auto}
+.th-light{display:none!important}
+[data-theme=light] .th-light{display:block!important}
+[data-theme=light] .th-dark{display:none!important}
+@media (max-width:640px){.nav .brand img{height:34px}}
+.brand b{font-family:var(--display);font-weight:600;font-size:16px;letter-spacing:-.01em;display:block;line-height:1.1}
+.brand small{font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--muted);text-transform:uppercase}
+.nav-links{display:flex;gap:6px;align-items:center}
+.nav-links a{padding:9px 14px;border-radius:999px;font-size:14.5px;font-weight:600;color:var(--muted);transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--sand);background:rgba(var(--fg-rgb),.06)}
+.nav-links a{position:relative}
+.nav-links a.active:not(.btn){color:var(--sand);background:rgba(var(--fg-rgb),.08)}
+.nav-links a:not(.btn)::after{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;border-radius:50%;background:var(--orange);transform:translateX(-50%) scale(0);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.nav-links a.active:not(.btn)::after{transform:translateX(-50%) scale(1)}
+.nav-links .btn.active{box-shadow:0 0 0 3px rgba(255,106,19,.28)}
+.nav-links .btn{padding:11px 20px;margin-left:10px;color:#160800}
+.nav-links{margin-left:auto}
+.theme-btn{width:40px;height:40px;flex:none;margin-left:10px;border-radius:999px;border:1px solid var(--line-2);background:none;color:var(--sand);display:grid;place-items:center;cursor:pointer;transition:border-color .2s,background .2s}
+.theme-btn:hover{border-color:var(--sand)}
+.theme-btn:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.theme-btn svg{width:18px;height:18px}
+.theme-btn .i-moon,[data-theme=light] .theme-btn .i-sun{display:none}
+[data-theme=light] .theme-btn .i-moon{display:block}
+body,.nav,.work,.marquee,.venture,.proj,.step,.city,input,select,textarea{transition-property:background-color,border-color,color,transform,opacity;transition-duration:.3s}
+/* light theme: SVG drawings */
+[data-theme=light] .clock [stroke='rgba(244,239,232,.55)']{stroke:rgba(11,22,48,.55)}
+[data-theme=light] .clock [stroke='rgba(244,239,232,.18)']{stroke:rgba(11,22,48,.24)}
+[data-theme=light] .clock [stroke='rgba(244,239,232,.10)']{stroke:rgba(11,22,48,.16)}
+[data-theme=light] .clock [stroke='rgba(244,239,232,.08)']{stroke:rgba(11,22,48,.14)}
+[data-theme=light] .clock [stroke='rgba(244,239,232,.06)']{stroke:rgba(11,22,48,.10)}
+[data-theme=light] .clock [fill='#0C1220']{fill:#FFFFFF}
+[data-theme=light] .clock [fill='#FF8A3D']{fill:#A93D08}
+[data-theme=light] .clock [fill='#3B8BFF'],[data-theme=light] .map-card [fill='#3B8BFF']{fill:#1F5FD1}
+[data-theme=light] .clock [stroke='#3B8BFF']{stroke:#1F5FD1}
+[data-theme=light] .clock [fill='#19C39C']{fill:#08705A}
+[data-theme=light] .clock [stroke='#19C39C']{stroke:#08705A}
+[data-theme=light] .clock [fill='#B48CFF']{fill:#6B3FCB}
+[data-theme=light] .clock [stroke='#B48CFF']{stroke:#6B3FCB}
+[data-theme=light] .clock [fill='#6E7689'],[data-theme=light] .map-card [fill='#6E7689']{fill:#5B6475}
+[data-theme=light] .map-card [fill='#F4EFE8']{fill:#0B1630}
+[data-theme=light] .map-card [fill='#A7AEBE']{fill:#4A5468}
+[data-theme=light] .map-card [fill='rgba(244,239,232,.14)']{fill:rgba(11,22,48,.16)}
+[data-theme=light] .clock-center{filter:drop-shadow(0 16px 36px rgba(255,106,19,.25))}
+.lang{display:flex;gap:2px;border:1px solid var(--line-2);border-radius:999px;padding:3px;margin-left:14px;flex:none}
+.lang button{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;padding:7px 11px;border-radius:999px;background:none;border:0;color:var(--muted);cursor:pointer;transition:background .2s,color .2s}
+.lang button:hover{color:var(--sand)}
+.lang button.on{background:var(--sand);color:var(--ink)}
+.lang button:focus-visible,.chip:focus-visible,.btn:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.menu-btn{display:none;background:none;border:1px solid var(--line-2);color:var(--sand);width:44px;height:44px;border-radius:12px;cursor:pointer}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100vh;display:flex;align-items:center;padding:130px 0 90px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(900px 600px at 78% 40%,var(--glow-orange),transparent 60%),
+    radial-gradient(800px 700px at 10% 90%,var(--glow-navy),transparent 60%),
+    radial-gradient(600px 400px at 50% -10%,rgba(59,139,255,.10),transparent 70%)}
+.grid-bg{position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(ellipse 70% 60% at 60% 45%,#000 30%,transparent 75%)}
+.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;position:relative}
+.hero h1{font-size:clamp(44px,6.4vw,92px);font-weight:700;margin:26px 0 28px}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--em-a) 10%,var(--em-b) 50%,var(--em-c) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{margin-bottom:40px}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.live{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border:1px solid var(--line-2);border-radius:999px;background:rgba(var(--fg-rgb),.03);color:var(--muted)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(25,195,156,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(25,195,156,0)}100%{box-shadow:0 0 0 0 rgba(25,195,156,0)}}
+.hero-stats{display:grid;grid-template-columns:repeat(4,auto);gap:36px;margin-top:64px;padding-top:30px;border-top:1px solid var(--line);justify-content:start}
+.hero-stats b{font-family:var(--display);font-size:clamp(26px,2.6vw,36px);font-weight:600;display:block;line-height:1}
+.hero-stats span{color:var(--dim);font-size:13.5px;font-weight:600}
+
+/* clock visual */
+.clock{position:relative;aspect-ratio:1;width:100%;max-width:560px;margin-left:auto}
+.clock svg{width:100%;height:100%;overflow:visible}
+.clock .hand{transform-origin:300px 300px;transition:transform .35s cubic-bezier(.4,2.3,.6,1)}
+.orbit{transform-origin:300px 300px;animation:spin 80s linear infinite}
+.orbit .node-g{animation:spin 80s linear infinite reverse;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.clock-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:23%;filter:drop-shadow(0 20px 60px rgba(255,106,19,.35))}
+.flow-dash{stroke-dasharray:4 10;animation:dash 3s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-56}}
+
+/* ---------- MARQUEE ---------- */
+.marquee{border-block:1px solid var(--line);background:var(--ink-2);overflow:hidden;padding:22px 0}
+.marquee-track{display:flex;gap:56px;width:max-content;animation:scroll 48s linear infinite}
+.marquee span{font-family:var(--display);font-size:20px;font-weight:500;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:56px}
+.marquee span::after{content:"✦";color:var(--orange);font-size:14px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- GROUP / DIVISIONS ---------- */
+.ventures{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.venture{position:relative;padding:38px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(180deg,rgba(var(--fg-rgb),.035),rgba(var(--fg-rgb),.01));overflow:hidden;transition:border-color .35s,transform .35s;min-height:400px;display:flex;flex-direction:column}
+.venture:hover{border-color:color-mix(in srgb,var(--c) 55%,transparent);transform:translateY(-4px)}
+.venture::before{content:"";position:absolute;width:420px;height:420px;right:-160px;top:-180px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 30%,transparent),transparent 65%);opacity:.55;transition:opacity .4s}
+.venture:hover::before{opacity:1}
+.v-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative}
+.v-icon{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);color:var(--c)}
+.v-icon img{width:32px;height:32px}
+.v-icon svg{width:28px;height:28px}
+.badge{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:6px 11px;border-radius:999px;border:1px solid var(--line-2);color:var(--muted)}
+.badge.live-b{color:var(--teal);border-color:rgba(25,195,156,.35)}
+.venture h3{font-size:clamp(24px,2.3vw,32px);margin:36px 0 6px;position:relative}
+.venture .tag{color:var(--c);font-weight:700;font-size:14.5px;position:relative}
+.venture p{color:var(--muted);margin:16px 0 26px;position:relative;max-width:470px}
+.v-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;position:relative}
+.v-list li{list-style:none;font-size:13px;font-weight:600;padding:7px 12px;border-radius:10px;background:rgba(var(--fg-rgb),.05);color:var(--soft)}
+.v-count{position:absolute;right:38px;bottom:34px;font-family:var(--display);font-size:13px;color:var(--dim)}
+
+/* ---------- WORK ---------- */
+.work{background:var(--ink-2);border-block:1px solid var(--line)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px;align-items:center}
+.chip{font-family:var(--body);font-size:14px;font-weight:700;padding:10px 16px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s}
+.chip:hover{color:var(--sand);border-color:var(--sand)}
+.chip.on{background:var(--sand);color:var(--ink);border-color:var(--sand)}
+.chip sup{font-family:var(--mono);font-size:10px;margin-left:4px;opacity:.65}
+.search{margin-left:auto;position:relative}
+.search input{background:var(--ink);border:1px solid var(--line-2);border-radius:999px;padding:11px 16px 11px 40px;color:var(--sand);font-family:var(--body);font-size:14px;width:240px;outline:none;transition:border-color .2s}
+.search input:focus{border-color:var(--orange)}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;color:var(--dim)}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;grid-auto-flow:dense}
+.proj{position:relative;padding:28px;border-radius:var(--r);background:var(--ink);border:1px solid var(--line);display:flex;flex-direction:column;min-height:280px;transition:border-color .3s,transform .3s,opacity .3s;overflow:hidden}
+.proj:hover{border-color:var(--line-2);transform:translateY(-3px)}
+.proj::after{content:"";position:absolute;left:0;top:0;height:2px;width:0;background:var(--c);transition:width .5s}
+.proj:hover::after{width:100%}
+.proj .meta{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:22px}
+.proj .sector{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.proj .place{font-size:12px;color:var(--dim);font-weight:600;display:flex;gap:5px;align-items:center}
+.proj h3{font-size:21px;margin-bottom:10px}
+.proj p{color:var(--muted);font-size:15px;line-height:1.55}
+.proj .foot{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-top:auto;padding-top:22px}
+.proj .stack{display:flex;flex-wrap:wrap;gap:6px}
+.proj h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.is-live{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);padding:4px 8px;border-radius:999px;border:1px solid rgba(25,195,156,.35)}
+.is-live i{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite}
+.visit{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--sand);padding:9px 14px;border-radius:999px;border:1px solid var(--line-2);transition:background .2s,color .2s,border-color .2s;position:relative;z-index:1}
+.visit svg{width:13px;height:13px;transition:transform .2s}
+.visit:hover{background:var(--c);border-color:var(--c);color:var(--ink)}
+.visit:hover svg{transform:translate(2px,-2px)}
+.visit:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.proj .stack span{font-family:var(--mono);font-size:10.5px;padding:4px 8px;border-radius:6px;border:1px solid var(--line);color:var(--soft)}
+.proj.feature{grid-column:span 2;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 10%,var(--ink)),var(--ink) 60%)}
+.proj.feature h3{font-size:28px}
+.proj.feature p{font-size:16.5px;max-width:560px}
+.empty{grid-column:1/-1;text-align:center;color:var(--dim);padding:60px 0}
+.work-foot{display:flex;justify-content:space-between;align-items:center;margin-top:44px;color:var(--dim);font-size:14px;flex-wrap:wrap;gap:16px}
+
+/* ---------- PRINCIPLES ---------- */
+.principles{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.pr{padding:40px 36px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;transition:background .3s}
+.pr:hover{background:rgba(var(--fg-rgb),.025)}
+.pr:nth-child(3n){border-right:0}
+.pr:nth-last-child(-n+3){border-bottom:0}
+.pr .n{font-family:var(--mono);font-size:12px;color:var(--accent-text)}
+.pr h3{font-size:21px;margin:26px 0 12px;line-height:1.2}
+.pr p{color:var(--muted);font-size:15.5px}
+
+/* ---------- PROCESS ---------- */
+.process{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{padding:40px 34px 36px;border-radius:24px;background:var(--ink-2);border:1px solid var(--line);position:relative}
+.step .big{font-family:var(--display);font-size:clamp(46px,5vw,72px);font-weight:700;line-height:1;letter-spacing:-.04em;background:linear-gradient(180deg,var(--sand),rgba(var(--fg-rgb),.25));-webkit-background-clip:text;background-clip:text;color:transparent}
+.step:nth-child(3) .big{background:linear-gradient(100deg,var(--em-a),var(--em-c));-webkit-background-clip:text;background-clip:text}
+.step .ph{display:block;margin:18px 0 14px;color:var(--accent-text)}
+.step p{color:var(--muted);font-size:15.5px}
+.step ul{margin-top:20px;display:grid;gap:8px}
+.step li{list-style:none;font-size:14.5px;color:var(--soft);display:flex;gap:10px}
+.step li::before{content:"→";color:var(--accent-text)}
+.connector{position:absolute;right:-20px;top:64px;width:20px;height:1px;background:var(--line-2)}
+
+/* ---------- VISION ---------- */
+.vision{overflow:hidden;background:
+  radial-gradient(700px 500px at 85% 30%,rgba(255,106,19,.14),transparent 60%),
+  radial-gradient(700px 500px at 0% 100%,var(--glow-navy),transparent 60%),var(--ink-2);border-block:1px solid var(--line)}
+.vision .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}
+.vision blockquote{font-family:var(--display);font-size:clamp(28px,3.4vw,46px);font-weight:500;line-height:1.18;letter-spacing:-.02em;margin:22px 0 30px}
+.vision blockquote em{font-style:normal;color:var(--orange-ink)}
+.roadmap{display:grid;gap:0;border-left:1px solid var(--line-2);padding-left:30px}
+.rm{position:relative;padding:0 0 34px}
+.rm:last-child{padding-bottom:0}
+.rm::before{content:"";position:absolute;left:-36px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--ink);border:2px solid var(--orange)}
+.rm.now::before{background:var(--orange);box-shadow:0 0 0 6px rgba(255,106,19,.18)}
+.rm .y{font-family:var(--mono);font-size:12px;color:var(--accent-text);letter-spacing:.1em}
+.rm h4{font-family:var(--display);font-weight:600;font-size:19px;margin:6px 0 6px}
+.rm p{color:var(--muted);font-size:15px}
+
+/* ---------- FOOTPRINT ---------- */
+.footprint{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+.map-card{position:relative;border:1px solid var(--line);border-radius:28px;background:var(--ink-2);aspect-ratio:1.1;overflow:hidden}
+.map-card svg{width:100%;height:100%}
+.city-list{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+.city{padding:20px 22px;border-radius:16px;border:1px solid var(--line);background:rgba(var(--fg-rgb),.02)}
+.city b{font-family:var(--display);font-weight:600;font-size:18px;display:block}
+.city span{color:var(--dim);font-size:14px}
+
+/* ---------- CONTACT ---------- */
+.contact-card{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:32px;overflow:hidden;border:1px solid var(--line-2);background:var(--ink-2)}
+.contact-l{padding:64px 56px;background:linear-gradient(150deg,var(--orange) 0%,#E2520A 55%,#B83F06 100%);color:#1A0A02;position:relative;overflow:hidden}
+.contact-l h2{color:#170800;font-size:clamp(34px,4vw,54px)}
+.contact-l p{margin:22px 0 40px;font-size:18px;color:rgba(26,10,2,.82);max-width:420px;font-weight:500}
+.contact-l .ring{position:absolute;right:-120px;bottom:-120px;width:380px;height:380px;border-radius:50%;border:2px dashed rgba(23,8,0,.25);animation:spin 60s linear infinite}
+.contact-l .ring::after{content:"";position:absolute;inset:50px;border-radius:50%;border:2px solid rgba(23,8,0,.18)}
+.c-info{display:grid;gap:16px;position:relative}
+.c-info div{display:flex;gap:14px;align-items:center;font-weight:700}
+.c-info svg{width:20px;height:20px;flex:none}
+form{padding:56px;display:grid;gap:18px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{display:grid;gap:8px;font-size:13px;font-weight:700;color:var(--muted)}
+input,select,textarea{font-family:var(--body);font-size:15.5px;color:var(--sand);background:var(--ink);border:1px solid var(--line-2);border-radius:12px;padding:14px 16px;outline:none;transition:border-color .2s;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--orange)}
+textarea{min-height:130px;resize:vertical}
+select option{background:var(--ink)}
+.form-note{font-size:13px;color:var(--dim)}
+
+/* ---------- FOOTER ---------- */
+footer{padding:90px 0 40px;border-top:1px solid var(--line);margin-top:140px}
+.f-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+.f-grid h5{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:18px;font-weight:500}
+.f-grid ul{display:grid;gap:11px}
+.f-grid li{list-style:none}
+.f-grid li a{color:var(--soft);font-size:15px;transition:color .2s}
+.f-grid li a:hover{color:var(--accent-text)}
+.f-about p{color:var(--muted);font-size:15px;margin-top:22px;max-width:340px}
+.f-bottom{display:flex;justify-content:space-between;margin-top:70px;padding-top:28px;border-top:1px solid var(--line);color:var(--dim);font-size:13.5px;flex-wrap:wrap;gap:14px}
+.giant{font-family:var(--display);font-weight:800;font-size:clamp(44px,11.6vw,176px);letter-spacing:-.05em;line-height:.85;margin-top:80px;background:linear-gradient(180deg,rgba(var(--fg-rgb),.10),rgba(var(--fg-rgb),0));-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none;white-space:nowrap;overflow:hidden}
+
+/* ---------- REVEAL ---------- */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1080px){
+  .nav-links{position:fixed;inset:78px 0 auto;flex-direction:column;align-items:stretch;background:var(--ink);padding:16px 20px 26px;box-shadow:0 24px 40px -12px rgba(0,0,0,.35);border-bottom:1px solid var(--line);display:none}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:14px 16px;font-size:16px}
+  .nav-links a:not(.btn)::after{left:6px;top:50%;bottom:auto;transform:translateY(-50%) scale(0)}
+  .nav-links a.active:not(.btn)::after{transform:translateY(-50%) scale(1)}
+  .nav-links .btn{margin:10px 0 0;justify-content:center}
+  .menu-btn{display:grid;place-items:center;margin-left:10px}
+  .lang{margin-left:auto}
+  .projects{grid-template-columns:repeat(2,1fr)}
+  .principles{grid-template-columns:repeat(2,1fr)}
+  .pr:nth-child(3n){border-right:1px solid var(--line)}
+  .pr:nth-child(2n){border-right:0}
+  .pr:nth-last-child(-n+3){border-bottom:1px solid var(--line)}
+  .pr:nth-last-child(-n+2){border-bottom:0}
+}
+@media (max-width:900px){
+  .hero .wrap,.vision .wrap,.footprint,.contact-card,.sec-head{grid-template-columns:1fr}
+  .clock{max-width:420px;margin:20px auto 0}
+  .hero-stats{grid-template-columns:repeat(2,auto);gap:26px 40px}
+  .ventures,.process{grid-template-columns:1fr}
+  .connector{display:none}
+  .search{margin-left:0;width:100%}.search input{width:100%}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .section{padding:100px 0}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .projects,.principles{grid-template-columns:1fr}
+  .pr{border-right:0!important;border-bottom:1px solid var(--line)!important}
+  .pr:last-child{border-bottom:0!important}
+  .proj.feature{grid-column:auto}
+  .venture{padding:28px;min-height:0}
+  .v-count{display:none}
+  .contact-l,form{padding:40px 26px}
+  .f-row,.city-list{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="TicTac Solutions Group — home">
+      <img class="logo th-dark" src="assets/logo/tictac-group-horizontal-reverse.svg" alt="" width="171" height="40"><img class="logo th-light" src="assets/logo/tictac-group-horizontal.svg" alt="" width="171" height="40">
+    </a>
+    <nav class="nav-links" id="links">
+      <a data-i18n="nav.group" href="#group">The Group</a>
+      <a data-i18n="nav.work" href="#work">Work</a>
+      <a data-i18n="nav.approach" href="#approach">Approach</a>
+      <a href="#vision">Vision</a>
+      <a data-i18n="nav.footprint" href="#footprint">Footprint</a>
+      <a data-i18n="nav.start" href="#contact" class="btn btn-primary">Start a project</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / Langue">
+      <button type="button" data-lang="en" lang="en" aria-pressed="true" class="on">EN</button>
+      <button type="button" data-lang="fr" lang="fr" aria-pressed="false">FR</button>
+    </div>
+    <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch to light mode"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-bg"></div><div class="grid-bg"></div>
+  <div class="wrap">
+    <div>
+      <span class="live mono rv"><i></i><span data-i18n="hero.live">Goma · Bukavu · Kinshasa — building since day one</span></span>
+      <h1 data-i18n="hero.h1" class="rv d1">We build the <em>systems</em> Africa runs on.</h1>
+      <p data-i18n="hero.lead" class="lead rv d2">TicTac Solutions Group is a multi-venture innovation company from the Great Lakes region. We design and operate digital automation, logistics, impact tech and AI &amp; data solutions — engineered for real African conditions: low bandwidth, mobile money, many languages, and no time to waste.</p>
+      <div class="cta-row rv d3">
+        <a href="#work" class="btn btn-primary"><span data-i18n="hero.cta1">Explore our work</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a data-i18n="hero.cta2" href="#group" class="btn btn-ghost">Meet the group</a>
+      </div>
+      <div class="hero-stats rv d3">
+        <div><b data-count="systems">0</b><span data-i18n="stat.1">Systems delivered</span></div>
+        <div><b data-count="sectors">0</b><span data-i18n="stat.2">Sectors served</span></div>
+        <div><b>4</b><span data-i18n="stat.3">Ventures in the group</span></div>
+        <div><b>3</b><span data-i18n="stat.4">Working languages</span></div>
+      </div>
+    </div>
+
+    <!-- Animated stopwatch / orbit -->
+    <div class="clock rv d2" aria-hidden="true">
+      <svg viewBox="0 0 600 600">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#FF6A13" stop-opacity=".22"/><stop offset="1" stop-color="#FF6A13" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="arc" x1="0" x2="1">
+            <stop offset="0" stop-color="#FF6A13"/><stop offset="1" stop-color="#FFC59A"/>
+          </linearGradient>
+        </defs>
+        <circle cx="300" cy="300" r="250" fill="url(#glow)"/>
+        <g id="ticks"></g>
+        <circle cx="300" cy="300" r="268" fill="none" stroke="rgba(244,239,232,.10)"/>
+        <circle cx="300" cy="300" r="190" fill="none" stroke="rgba(244,239,232,.08)" class="flow-dash"/>
+        <circle cx="300" cy="300" r="120" fill="none" stroke="rgba(244,239,232,.06)"/>
+        <!-- progress arc -->
+        <circle id="arcP" cx="300" cy="300" r="232" fill="none" stroke="url(#arc)" stroke-width="3" stroke-linecap="round"
+          stroke-dasharray="0 1458" transform="rotate(-90 300 300)"/>
+        <!-- seconds hand -->
+        <g class="hand" id="hand">
+          <line x1="300" y1="300" x2="300" y2="62" stroke="#FF6A13" stroke-width="2"/>
+          <circle cx="300" cy="62" r="6" fill="#FF6A13"/>
+        </g>
+        <!-- orbit of ventures -->
+        <g class="orbit">
+          <g transform="translate(300 110)"><g class="node-g"><circle r="30" fill="#0C1220" stroke="#FF6A13"/><text y="5" text-anchor="middle" font-family="Unbounded" font-size="13" font-weight="600" fill="#FF8A3D">Flow</text></g></g>
+          <g transform="translate(490 300)"><g class="node-g"><circle r="30" fill="#0C1220" stroke="#3B8BFF"/><text y="5" text-anchor="middle" font-family="Unbounded" font-size="12" font-weight="600" fill="#3B8BFF">Move</text></g></g>
+          <g transform="translate(300 490)"><g class="node-g"><circle r="30" fill="#0C1220" stroke="#19C39C"/><text y="5" text-anchor="middle" font-family="Unbounded" font-size="12" font-weight="600" fill="#19C39C">Impact</text></g></g>
+          <g transform="translate(110 300)"><g class="node-g"><circle r="30" fill="#0C1220" stroke="#B48CFF"/><text y="5" text-anchor="middle" font-family="Unbounded" font-size="12" font-weight="600" fill="#B48CFF">Labs</text></g></g>
+        </g>
+        <text x="300" y="586" text-anchor="middle" font-family="JetBrains Mono" font-size="11" letter-spacing="3" fill="#6E7689" id="clockTxt">GOMA · 00:00:00 CAT</text>
+      </svg>
+      <img class="clock-center th-dark" src="assets/logo/tictac-mark-reverse.svg" alt=""><img class="clock-center th-light" src="assets/logo/tictac-mark.svg" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marquee"></div>
+</div>
+
+<!-- ============ GROUP ============ -->
+<section class="section" id="group">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span data-i18n="nav.group" class="eyebrow mono rv">The Group</span>
+        <h2 data-i18n="group.h2" class="rv d1">One group.<br>Four ventures.<br>A shared engine.</h2>
+      </div>
+      <p data-i18n="group.lead" class="lead rv d2">Each TicTac company is focused on one kind of problem, and all of them share the same engineering team, design system and field experience. When one venture learns something on the ground, every client of the group benefits.</p>
+    </div>
+
+    <div class="ventures">
+      <article class="venture rv" style="--c:var(--orange-ink)">
+        <div class="v-top">
+          <div class="v-icon"><img class="vm th-dark" src="assets/logo/mark-flow-reverse.svg" alt=""><img class="vm th-light" src="assets/logo/mark-flow.svg" alt=""></div>
+          <span data-i18n="badge.op" class="badge live-b">Operating</span>
+        </div>
+        <h3>TicTacFlow Solutions</h3>
+        <div data-i18n="v1.tag" class="tag">Software engineering &amp; digital automation</div>
+        <p data-i18n="v1.p">Custom platforms that replace spreadsheets, paper notebooks and WhatsApp threads with systems that are auditable, run offline and are ready for compliance: ERPs, accounting, inventory, HR and identity.</p>
+        <ul data-i18n="v1.list" class="v-list"><li>ERP &amp; accounting (OHADA)</li><li>Inventory &amp; POS</li><li>Recruitment &amp; HR</li><li>Identity &amp; SSO</li></ul>
+        <span class="v-count" data-div="flow"></span>
+      </article>
+
+      <article class="venture rv d1" style="--c:var(--blue)">
+        <div class="v-top">
+          <div class="v-icon"><img class="vm th-dark" src="assets/logo/mark-logistics-reverse.svg" alt=""><img class="vm th-light" src="assets/logo/mark-logistics.svg" alt=""></div>
+          <span data-i18n="badge.op" class="badge live-b">Operating</span>
+        </div>
+        <h3>TicTac Logistics</h3>
+        <div data-i18n="v2.tag" class="tag">Mobility, fleets &amp; supply chains</div>
+        <p data-i18n="v2.p">Digital rails for moving goods and people around the Great Lakes, from fleet economics and lake-crossing ticketing to farm-to-port traceability and hospitality operations.</p>
+        <ul data-i18n="v2.list" class="v-list"><li>Fleet management</li><li>Ticketing &amp; booking</li><li>Supply-chain traceability</li><li>Property ops</li></ul>
+        <span class="v-count" data-div="move"></span>
+      </article>
+
+      <article class="venture rv" style="--c:var(--teal)">
+        <div class="v-top">
+          <div class="v-icon"><img class="vm th-dark" src="assets/logo/mark-impact-reverse.svg" alt=""><img class="vm th-light" src="assets/logo/mark-impact.svg" alt=""></div>
+          <span data-i18n="badge.op" class="badge live-b">Operating</span>
+        </div>
+        <h3>TicTac Impact</h3>
+        <div data-i18n="v3.tag" class="tag">Social, civic &amp; inclusive solutions</div>
+        <p data-i18n="v3.p">Technology for health surveillance, cooperatives, public services, water and community safety, built with NGOs, cooperatives and institutions so that it serves the last mile.</p>
+        <ul data-i18n="v3.list" class="v-list"><li>Public health</li><li>Cooperatives &amp; farmers</li><li>Water &amp; utilities</li><li>Community safety</li></ul>
+        <span class="v-count" data-div="impact"></span>
+      </article>
+
+      <article class="venture rv d1" style="--c:var(--violet)">
+        <div class="v-top">
+          <div class="v-icon"><img class="vm th-dark" src="assets/logo/mark-labs-reverse.svg" alt=""><img class="vm th-light" src="assets/logo/mark-labs.svg" alt=""></div>
+          <span data-i18n="badge.inc" class="badge">Incubating</span>
+        </div>
+        <h3>TicTac Labs</h3>
+        <div data-i18n="v4.tag" class="tag">R&amp;D: AI, Earth observation &amp; data</div>
+        <p data-i18n="v4.p">The group's frontier unit. We prototype what comes next: satellite crop intelligence, AI assistants that work over voice and WhatsApp, epidemic forecasting and market-price intelligence.</p>
+        <ul data-i18n="v4.list" class="v-list"><li>Satellite analytics</li><li>Voice &amp; WhatsApp AI</li><li>Epidemic intelligence</li><li>Market data</li></ul>
+        <span class="v-count" data-div="labs"></span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section class="section work" id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span data-i18n="work.eye" class="eyebrow mono rv">Selected work</span>
+        <h2 data-i18n="work.h2" class="rv d1">Shipped, deployed,<br>used every day.</h2>
+      </div>
+      <p data-i18n="work.lead" class="lead rv d2">Every system below was designed and engineered by our team, for cooperatives, NGOs, retailers, transporters, hospitals and public institutions. Filter by sector or venture.</p>
+    </div>
+
+    <div class="filters" id="filters" role="toolbar" aria-label="Filter projects"></div>
+    <div class="projects" id="projects" aria-live="polite"></div>
+    <div class="work-foot">
+      <span id="countTxt"></span>
+      <a href="#contact" class="btn btn-ghost"><span data-i18n="work.cta">Have a similar challenge? Let's talk</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRINCIPLES ============ -->
+<section class="section" id="approach">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span data-i18n="pr.eye" class="eyebrow mono rv">Engineering principles</span>
+        <h2 data-i18n="pr.h2" class="rv d1">Built for the conditions that actually exist.</h2>
+      </div>
+      <p data-i18n="pr.lead" class="lead rv d2">Imported software assumes stable power, fast internet and a single language. Ours doesn't. These six commitments run through everything the group builds.</p>
+    </div>
+    <div class="principles">
+      <div data-i18n="pr.1" class="pr rv"><span class="n">01 / OFFLINE-FIRST</span><h3>Works without a network</h3><p>Field teams, shops and cooperatives keep working through outages. Data syncs automatically when the connection comes back.</p></div>
+      <div data-i18n="pr.2" class="pr rv d1"><span class="n">02 / MOBILE &amp; MESSAGING</span><h3>Phone-native by default</h3><p>Installable PWAs, Flutter apps, and WhatsApp and voice interfaces, so we meet users on the channels they already use every day.</p></div>
+      <div data-i18n="pr.3" class="pr rv d2"><span class="n">03 / MULTILINGUAL</span><h3>French, English, Swahili</h3><p>Interfaces written in the language of the person using them, not translated as an afterthought.</p></div>
+      <div data-i18n="pr.4" class="pr rv"><span class="n">04 / COMPLIANCE-READY</span><h3>Standards built in</h3><p>OHADA &amp; SYSCOHADA accounting, EUDR deforestation traceability, double-entry integrity, and immutable audit trails.</p></div>
+      <div data-i18n="pr.5" class="pr rv d1"><span class="n">05 / OPEN &amp; INTEROPERABLE</span><h3>No lock-in</h3><p>OpenID Connect identity, documented REST APIs, PostgreSQL and containerised deployments that your team can own.</p></div>
+      <div data-i18n="pr.6" class="pr rv d2"><span class="n">06 / FIELD-PROVEN</span><h3>Designed on the ground</h3><p>We replace real spreadsheets and real notebooks, and before we automate a workflow we sit with the people who run it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span data-i18n="proc.eye" class="eyebrow mono rv">How we work</span>
+        <h2 class="rv d1">Tic. Tac. Flow.</h2>
+      </div>
+      <p data-i18n="proc.lead" class="lead rv d2">Three phases, short cycles and working software at every step. Our name is the method.</p>
+    </div>
+    <div class="process">
+      <div data-i18n="proc.1" class="step rv"><div class="big">Tic</div><span class="ph mono">Discover · 1–2 weeks</span>
+        <p>We map how work really happens today: the Excel files, the paper forms, the WhatsApp groups. Then we define what "better" means in numbers.</p>
+        <ul><li>Field interviews &amp; process mapping</li><li>Data model from your existing files</li><li>Clickable prototype</li></ul><span class="connector"></span></div>
+      <div data-i18n="proc.2" class="step rv d1"><div class="big">Tac</div><span class="ph mono">Build · 4–12 weeks</span>
+        <p>Weekly releases your team can touch. Security, offline sync and roles are designed in from the first sprint, not bolted on at the end.</p>
+        <ul><li>Weekly demos on real devices</li><li>CI/CD &amp; automated tests</li><li>Migration of legacy data</li></ul><span class="connector"></span></div>
+      <div data-i18n="proc.3" class="step rv d2"><div class="big">Flow</div><span class="ph mono">Scale · ongoing</span>
+        <p>We train users, run the platform alongside you and keep improving it. Your system grows with your organisation.</p>
+        <ul><li>On-site training in your language</li><li>Hosting, monitoring &amp; backups</li><li>KPI dashboards &amp; iteration</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISION ============ -->
+<section class="section vision" id="vision">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow mono rv">Vision 2030</span>
+      <blockquote data-i18n="vis.quote" class="rv d1">Every cooperative, clinic, transporter and SME in Central &amp; East Africa running on <em>software built for them</em>, by people who understand them.</blockquote>
+      <p data-i18n="vis.lead" class="lead rv d2">We're building TicTac Solutions Group as a platform for the next generation of African ventures. Each new company in the group starts with proven infrastructure: identity, payments, offline sync and a design system. That way, founders spend their time on the problem instead of the plumbing.</p>
+    </div>
+    <div class="roadmap rv d2">
+      <div data-i18n="rm.1" class="rm"><span class="y mono">Foundation</span><h4>Proven in the Kivus</h4><p>30+ systems delivered across agriculture, finance, health, logistics and public services.</p></div>
+      <div data-i18n="rm.2" class="rm now"><span class="y mono">Now</span><h4>From projects to products</h4><p>Turning our best builds into multi-tenant SaaS: accounting, inventory, traceability and fleet.</p></div>
+      <div data-i18n="rm.3" class="rm"><span class="y mono">Next</span><h4>Shared group infrastructure</h4><p>A single identity layer, mobile-money rails and a data platform that every TicTac venture can plug into.</p></div>
+      <div data-i18n="rm.4" class="rm"><span class="y mono">2030</span><h4>A regional venture studio</h4><p>New TicTac companies launched with local founders in DRC, Rwanda, Burundi, Uganda and beyond.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTPRINT ============ -->
+<section class="section" id="footprint">
+  <div class="wrap footprint">
+    <div class="map-card rv" aria-label="Map of the Great Lakes region showing TicTac's footprint">
+      <svg viewBox="0 0 500 460" id="mapSvg">
+        <defs><radialGradient id="pg"><stop offset="0" stop-color="#FF6A13" stop-opacity=".5"/><stop offset="1" stop-color="#FF6A13" stop-opacity="0"/></radialGradient></defs>
+        <g id="dots"></g>
+        <!-- Lake Kivu stylised -->
+        <path d="M232 168 C 222 190, 236 214, 226 240 C 220 262, 236 280, 232 300 C 246 296, 252 270, 248 246 C 244 220, 256 196, 246 172 Z" fill="rgba(59,139,255,.18)" stroke="rgba(59,139,255,.5)"/>
+        <text x="258" y="236" font-family="JetBrains Mono" font-size="9" fill="#3B8BFF" letter-spacing="2">LAKE KIVU</text>
+        <g font-family="Manrope" font-weight="700" font-size="13" fill="#F4EFE8">
+          <circle cx="234" cy="164" r="26" fill="url(#pg)"><animate attributeName="r" values="14;30;14" dur="3s" repeatCount="indefinite"/></circle>
+          <circle cx="234" cy="164" r="6" fill="#FF6A13"/><text x="186" y="160">Goma</text>
+          <circle cx="232" cy="306" r="5" fill="#FF6A13"/><text x="174" y="311">Bukavu</text>
+          <circle cx="290" cy="208" r="4" fill="#F4EFE8" opacity=".7"/><text x="300" y="212" font-weight="600" fill="#A7AEBE">Kigali</text>
+          <circle cx="210" cy="250" r="3.5" fill="#FF6A13" opacity=".8"/><text x="124" y="254" font-weight="600" fill="#A7AEBE">Katana</text>
+          <circle cx="60" cy="380" r="4" fill="#F4EFE8" opacity=".7"/><text x="72" y="384" font-weight="600" fill="#A7AEBE">→ Kinshasa</text>
+          <circle cx="440" cy="150" r="4" fill="#F4EFE8" opacity=".7"/><text x="392" y="138" font-weight="600" fill="#A7AEBE">Nairobi →</text>
+        </g>
+        <path d="M234 164 Q 340 110 440 150" stroke="rgba(255,106,19,.45)" fill="none" class="flow-dash"/>
+        <path d="M234 164 Q 120 270 60 380" stroke="rgba(255,106,19,.45)" fill="none" class="flow-dash"/>
+        <path d="M234 164 Q 270 170 290 208" stroke="rgba(255,106,19,.45)" fill="none" class="flow-dash"/>
+        <text x="24" y="440" font-family="JetBrains Mono" font-size="9.5" fill="#6E7689" letter-spacing="2">GREAT LAKES · CENTRAL &amp; EAST AFRICA</text>
+      </svg>
+    </div>
+    <div>
+      <span data-i18n="nav.footprint" class="eyebrow mono rv">Footprint</span>
+      <h2 data-i18n="fp.h2" class="rv d1" style="margin-top:18px">Rooted in the Great Lakes. Built to scale across Africa.</h2>
+      <p data-i18n="fp.lead" class="lead rv d2" style="margin-top:22px">We're headquartered in Goma, on the shores of Lake Kivu, and we deliver across North and South Kivu. Our cloud-native platforms mean that what works in Goma deploys anywhere on the continent.</p>
+      <div class="city-list rv d3">
+        <div class="city"><b>Goma</b><span data-i18n="city.1">Headquarters · North Kivu</span></div>
+        <div class="city"><b>Bukavu</b><span data-i18n="city.2">Deployments · South Kivu</span></div>
+        <div class="city"><b>Kalehe &amp; Katana</b><span data-i18n="city.3">Cooperative &amp; field programs</span></div>
+        <div class="city"><b data-i18n="city.4">Remote</b><span data-i18n="city.5">Cloud delivery, continent-wide</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-card rv">
+      <div class="contact-l">
+        <span data-i18n="ct.eye" class="mono" style="color:rgba(23,8,0,.7)">Let's build</span>
+        <h2 data-i18n="ct.h2" style="margin-top:16px">Got a process that still runs on paper?</h2>
+        <p data-i18n="ct.p">Tell us what slows your organisation down. In our first conversation we'll show you what a TicTac system could replace.</p>
+        <div class="c-info">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg><a href="mailto:hello@tictacsolutions.com">hello@tictacsolutions.com</a></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i18n="ct.loc">Goma, North Kivu, DR Congo</span></div>
+        </div>
+        <span class="ring"></span>
+      </div>
+      <form id="contactForm">
+        <div class="f-row">
+          <label><span data-i18n="f.name">Name</span><input name="name" required placeholder="Your full name"></label>
+          <label><span data-i18n="f.org">Organisation</span><input name="org" placeholder="Company, NGO, cooperative…"></label>
+        </div>
+        <div class="f-row">
+          <label><span>Email</span><input type="email" name="email" required placeholder="you@company.com"></label>
+          <label><span data-i18n="f.venture">Which venture?</span>
+            <select name="venture">
+              <option>Not sure yet — advise me</option>
+              <option>TicTacFlow — software &amp; automation</option>
+              <option>TicTac Logistics — mobility &amp; supply chain</option>
+              <option>TicTac Impact — social &amp; civic</option>
+              <option>TicTac Labs — AI &amp; data R&amp;D</option>
+              <option>Partnership / investment</option>
+            </select>
+          </label>
+        </div>
+        <label><span data-i18n="f.msg">What should we build together?</span><textarea name="msg" required placeholder="Describe the process, the people involved and what success looks like."></textarea></label>
+        <button class="btn btn-primary" type="submit" style="justify-self:start"><span data-i18n="f.send">Send message</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <span data-i18n="f.note" class="form-note">We reply within two working days, in French or English.</span>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-about">
+        <a href="#top" class="brand" aria-label="TicTac Solutions Group — home"><img class="logo th-dark" src="assets/logo/tictac-group-horizontal-reverse.svg" alt="" width="171" height="40"><img class="logo th-light" src="assets/logo/tictac-group-horizontal.svg" alt="" width="171" height="40"></a>
+        <p data-i18n="ft.about">A multi-venture innovation company delivering digital automation, logistics, impact tech and AI &amp; data solutions, built in Africa, for Africa.</p>
+      </div>
+      <div><h5 data-i18n="ft.h1">Ventures</h5><ul>
+        <li><a href="#group">TicTacFlow Solutions</a></li><li><a href="#group">TicTac Logistics</a></li><li><a href="#group">TicTac Impact</a></li><li><a href="#group">TicTac Labs</a></li></ul></div>
+      <div><h5 data-i18n="ft.h2">Company</h5><ul>
+        <li><a data-i18n="nav.work" href="#work">Work</a></li><li><a data-i18n="nav.approach" href="#approach">Approach</a></li><li><a href="#vision">Vision 2030</a></li><li><a data-i18n="nav.footprint" href="#footprint">Footprint</a></li></ul></div>
+      <div><h5 data-i18n="ft.h3">Connect</h5><ul>
+        <li><a data-i18n="nav.start" href="#contact">Start a project</a></li><li><a data-i18n="ft.email" href="mailto:hello@tictacsolutions.com">Email us</a></li><li><a data-i18n="ft.partner" href="#contact">Partnerships</a></li><li><a data-i18n="ft.careers" href="#contact">Careers</a></li></ul></div>
+    </div>
+    <div class="giant" aria-hidden="true">TicTac Group</div>
+    <div class="f-bottom"><span data-i18n="ft.copy">© <span id="yr"></span> TicTac Solutions Group. All rights reserved.</span><span data-i18n="ft.made">Made in Goma, DR Congo 🇨🇩</span></div>
+  </div>
+</footer>
+
+<script>
+/* ---------- PORTFOLIO DATA ---------- */
+const DIV={flow:{n:'TicTacFlow',c:'var(--orange-ink)'},move:{n:'Logistics',c:'var(--blue)'},impact:{n:'Impact',c:'var(--teal)'},labs:{n:'Labs',c:'var(--violet)'}};
+/* Systems without a live link are commented out for now: remove the leading // to show one again. */
+const P=[
+//  {n:'BeanPath',s:'Agri & Value Chains',d:'move',f:1,pl:'DRC',t:'Farm-to-roaster traceability for coffee and cocoa cooperatives: farmer registration, cherry intake, lot processing, quality grading, EUDR compliance and buyer-facing trace portals. Offline-first on mobile and web.',k:['Offline-first','EUDR','Mobile + Web']},
+//  {n:'promptCompta',s:'Finance & Accounting',d:'flow',f:1,pl:'Central & West Africa',t:'Multi-tenant OHADA / SYCEBNL accounting SaaS for accountants, cashiers and directors. Double-entry rules, account hierarchies and journal immutability are enforced at the database layer.',k:['Django','PostgreSQL','OHADA']},
+//  {n:'AgriSight',s:'Agri & Value Chains',d:'labs',pl:'B2B',t:'A B2B agricultural intelligence platform that uses satellite imagery to monitor crops and farmland at scale.',k:['Python','React 19','Remote sensing']},
+//  {n:'KAWA-PESA',s:'Agri & Value Chains',d:'labs',pl:'Kivu',t:'An AI financial-health assistant for coffee smallholders that works over voice and WhatsApp. It shows farmers transparent prices and payment records and lets them save through mobile money.',k:['AI','WhatsApp','Mobile money']},
+//  {n:'CO3DATA',s:'Agri & Value Chains',d:'impact',pl:'Central Africa',t:'A secure, offline-capable database for coffee and cocoa cooperatives: member and gender/youth data, verifiable finances, dynamic questionnaires and KPI dashboards.',k:['Offline sync','Analytics']},
+//  {n:'CoopManager',s:'Agri & Value Chains',d:'impact',pl:'Central Africa',t:'A bilingual directory and analytics platform for coffee cooperatives, with a buyer network and EUDR plot-geolocation tooling.',k:['React','Firebase','EN/FR']},
+ {n:'AVUDS Compta',u:'https://avudus.up.railway.app/',s:'Finance & Accounting',d:'flow',pl:'DRC',t:'Online double-entry accounting for an NGO operating across several cities and departments (Finance, Logistics, HR), using the SYSCOHADA chart of accounts.',k:['Node.js','PostgreSQL','SYSCOHADA']},
+//  {n:'Heritage Asset Manager',s:'Finance & Accounting',d:'flow',pl:'Kivu',t:'Financial management across retail, warehouses, apartments, agribusiness and equipment, covering assets, transactions and personnel. Packaged as SaaS with a 30-day trial.',k:['React','Firestore','SaaS']},
+//  {n:'AgriTracker Patrimoine',s:'Finance & Accounting',d:'flow',pl:'Francophone Africa',t:'One screen shows every expected income and expense for the month, so asset owners can stop tracking rentals, farms and staff in notebooks.',k:['French UI','Web app']},
+//  {n:'Inter-Diesel',s:'Commerce & Retail',d:'flow',pl:'Bukavu',t:'Stock, sales, customer credit, transfers and cash across three stores. Sales work without internet and sync when the network returns. Installs on Android and Windows.',k:['PWA','Offline-first','WhatsApp']},
+ {n:'Boutique',u:'https://boutique-three-delta.vercel.app/',s:'Commerce & Retail',d:'flow',pl:'SaaS',t:'Multi-tenant inventory SaaS for clothing boutiques. Stock is event-sourced on an append-only ledger, so every movement can be audited.',k:['Next.js 14','Supabase','Event-sourced']},
+//  {n:'JPS Dieu Merci',s:'Commerce & Retail',d:'flow',pl:'DRC',t:'Replaces four Excel workbooks (invoicing, transport, distribution and subscriptions, payment tracking) with one application.',k:['React','Drizzle ORM','PostgreSQL']},
+//  {n:'AutoFlotte',s:'Logistics & Mobility',d:'move',pl:'Goma',t:'Fleet management for logistics companies: vehicles, missions, fuel, maintenance and tolls, plus margin dashboards that show the most profitable truck.',k:['Node.js','Multi-user','KPIs']},
+//  {n:'TicketNavigator',s:'Logistics & Mobility',d:'move',pl:'Lake Kivu',t:'Online boat ticketing: passengers browse routes and schedules and book seats; operators manage companies, ships and routes.',k:['OAuth','Booking','Admin']},
+//  {n:'KivuShip',s:'Logistics & Mobility',d:'move',pl:'Kivu',t:'A cross-platform mobile app for shipping and transport services in the Kivu region.',k:['Flutter','iOS + Android']},
+//  {n:'ARYV Tower PMS',s:'Logistics & Mobility',d:'move',pl:'Goma',t:'Hotel management and unified booking for a mixed-use tower (24 rooms, restaurant, club and terrace): room calendar, day-use stays, check-in and check-out.',k:['PMS','Booking engine']},
+ {n:'ChantierMobile',u:'https://chantiermobile.up.railway.app/',s:'Business Operations',d:'flow',pl:'DRC',t:'Construction-site ERP covering project tracking, staff, financial control, materials logistics, estimating, procurement and revenue.',k:['Django','PostgreSQL','Docker']},
+//  {n:'TicTacFlow Recruit',s:'Business Operations',d:'flow',pl:'SaaS',t:'A scalable recruitment platform: job postings, candidate pipelines, applications and hiring workflows.',k:['Django','Redis','Docker']},
+ {n:'FikiriID',u:'https://id.fikiri.org/',s:'Public Sector & Identity',d:'flow',f:1,pl:'UNDP FIKIRI',t:'The central identity provider for the FIKIRI ecosystem. Users register once and get access to every platform through an OpenID Connect server (OAuth 2.0 + PKCE) that manages people, organisations and assets.',k:['FastAPI','OIDC','Python 3.12']},
+//  {n:'Permit Management',s:'Public Sector & Identity',d:'impact',pl:'Institutional',t:'Digital issuing and tracking of permits, packaged in containers for reliable deployment on-premise or in the cloud.',k:['Django','Docker']},
+//  {n:'Posteoffice',s:'Public Sector & Identity',d:'impact',pl:'Institutional',t:'A postal-services platform with background task processing, object storage and production Kubernetes manifests.',k:['Django','Celery','Kubernetes']},
+//  {n:'Yme Jibu',s:'Water & Utilities',d:'impact',f:1,pl:'Goma Ouest',t:'An offline-first operations and maintenance platform for the Mugunga–Lac Vert drinking-water network. It replaces five Excel workbooks with seven mobile field forms, a KPI engine and a live dashboard.',k:['PWA','Django REST','KPI engine']},
+//  {n:'CongoCSPC',s:'Health',d:'impact',pl:'DRC',t:'Multi-hospital chronic-disease surveillance. Patients log daily readings such as blood pressure and glucose, and clinicians monitor them remotely.',k:['e-Health','Multi-tenant']},
+//  {n:'EBO-SHIELD',s:'Health',d:'labs',pl:'DRC',t:'Spatiotemporal health intelligence for early Ebola logistics and response deployment, developed with AI and public-health experts.',k:['AI','Geospatial','Epidemiology']},
+//  {n:'EbolaTrack',s:'Health',d:'impact',pl:'DRC',t:'A lightweight web tracker for outbreak case data and response monitoring.',k:['Web','Dashboards']},
+//  {n:'KivuKazi',s:'Services & Community',d:'impact',pl:'Goma',t:'An on-demand services marketplace that connects households with screened local workers for car washing, laundry and home cleaning, delivered to the door.',k:['Marketplace','Mobile-first']},
+//  {n:'Kazi B2B',s:'Services & Community',d:'move',pl:'Pan-African',t:'The operating layer for physical services: it connects corporations with verified providers for facilities, security, logistics and maintenance.',k:['Expo','React 19','TypeScript']},
+//  {n:'KivuSafe',s:'Services & Community',d:'impact',pl:'Kivu',t:'A privacy-focused platform for incident reporting, property verification and community safety alerts.',k:['Security','Privacy']},
+//  {n:'EAZY KONNECT',s:'Connectivity',d:'impact',pl:'Goma',t:'Starlink-powered Wi-Fi voucher distribution for underserved neighbourhoods, with a captive portal, MikroTik integration and an admin console.',k:['Starlink','MikroTik','Node.js']},
+//  {n:'GateSecure',s:'Connectivity',d:'labs',pl:'Goma',t:'Automated residential gate access for Goma’s housing estates: smart hardware combined with a mobile control layer.',k:['IoT','Access control']},
+ {n:'Café Kivu Congo',u:'https://cafekivucongo.com/',s:'Digital Presence',d:'flow',pl:'Goma',t:'A bilingual, SEO-optimised website for a coffee-processing business, with light and dark modes and an accessible, mobile-first design.',k:['i18n EN/FR','SEO']},
+ {n:'SCOOP-CA Maendeleo',u:'https://scoopmaendeleo.com/',s:'Digital Presence',d:'impact',pl:'Katana, South Kivu',t:'Website and news CMS for an Arabica coffee cooperative, which cooperative administrators update themselves.',k:['CMS','Static site']},
+//  {n:'DasBlog',s:'Digital Presence',d:'flow',pl:'SaaS',t:'An extensible blogging platform with authentication, comments, newsletters, analytics and support for English, French and Spanish.',k:['Django','Docker','i18n']},
+];
+
+/* ---------- I18N: FRENCH STRINGS ---------- */
+const FR={
+ 'nav.group':'Le Groupe','nav.work':'Réalisations','nav.approach':'Approche','nav.footprint':'Présence','nav.start':'Démarrer un projet',
+ 'hero.live':'Goma · Bukavu · Kinshasa — sur le terrain depuis le premier jour',
+ 'hero.h1':'Nous bâtissons les <em>systèmes</em> qui font tourner l’Afrique.',
+ 'hero.lead':'TicTac Solutions Group est un groupe d’innovation multi-entreprises né dans la région des Grands Lacs. Nous concevons et opérons des solutions d’automatisation digitale, de logistique, de tech à impact et d’IA &amp; data, pensées pour les réalités africaines : connexion limitée, mobile money, plusieurs langues et aucun temps à perdre.',
+ 'hero.cta1':'Découvrir nos réalisations','hero.cta2':'Découvrir le groupe',
+ 'stat.1':'Systèmes livrés','stat.2':'Secteurs servis','stat.3':'Entreprises du groupe','stat.4':'Langues de travail',
+ 'group.h2':'Un groupe.<br>Quatre entreprises.<br>Un moteur commun.',
+ 'group.lead':'Chaque entreprise TicTac se concentre sur un type de problème, et toutes partagent la même équipe d’ingénierie, le même système de design et la même expérience du terrain. Quand l’une d’elles apprend quelque chose sur le terrain, tous les clients du groupe en profitent.',
+ 'badge.op':'En activité','badge.inc':'En incubation',
+ 'v1.tag':'Ingénierie logicielle &amp; automatisation digitale',
+ 'v1.p':'Des plateformes sur mesure qui remplacent les tableurs, les cahiers et les groupes WhatsApp par des systèmes traçables, utilisables hors ligne et prêts pour la conformité : ERP, comptabilité, stocks, RH et identité.',
+ 'v1.list':'<li>ERP &amp; comptabilité (OHADA)</li><li>Stocks &amp; caisse</li><li>Recrutement &amp; RH</li><li>Identité &amp; SSO</li>',
+ 'v2.tag':'Mobilité, flottes &amp; chaînes d’approvisionnement',
+ 'v2.p':'Des outils numériques pour déplacer marchandises et personnes dans les Grands Lacs : rentabilité des flottes, billetterie lacustre, traçabilité de la ferme au port et gestion hôtelière.',
+ 'v2.list':'<li>Gestion de flotte</li><li>Billetterie &amp; réservation</li><li>Traçabilité</li><li>Gestion immobilière</li>',
+ 'v3.tag':'Solutions sociales, civiques &amp; inclusives',
+ 'v3.p':'Des technologies pour la surveillance sanitaire, les coopératives, les services publics, l’eau et la sécurité communautaire, construites avec des ONG, des coopératives et des institutions pour atteindre le dernier kilomètre.',
+ 'v3.list':'<li>Santé publique</li><li>Coopératives &amp; producteurs</li><li>Eau &amp; services publics</li><li>Sécurité communautaire</li>',
+ 'v4.tag':'R&amp;D : IA, observation de la Terre &amp; données',
+ 'v4.p':'L’unité de recherche du groupe. Nous prototypons l’avenir : suivi des cultures par satellite, assistants IA sur la voix et WhatsApp, prévision des épidémies et veille des prix du marché.',
+ 'v4.list':'<li>Analyse satellitaire</li><li>IA vocale &amp; WhatsApp</li><li>Veille épidémiologique</li><li>Données de marché</li>',
+ 'work.eye':'Réalisations choisies','work.h2':'Livrés, déployés,<br>utilisés chaque jour.',
+ 'work.lead':'Chaque système ci-dessous a été conçu et développé par notre équipe pour des coopératives, des ONG, des commerçants, des transporteurs, des hôpitaux et des institutions publiques. Filtrez par secteur ou par entreprise.',
+ 'work.cta':'Un défi similaire ? Parlons-en',
+ 'pr.eye':'Principes d’ingénierie','pr.h2':'Conçus pour les conditions réelles.',
+ 'pr.lead':'Les logiciels importés supposent une électricité stable, un internet rapide et une seule langue. Pas les nôtres. Ces six engagements guident tout ce que le groupe construit.',
+ 'pr.1':'<span class="n">01 / HORS LIGNE D’ABORD</span><h3>Fonctionne sans réseau</h3><p>Équipes de terrain, boutiques et coopératives continuent de travailler pendant les coupures. Les données se synchronisent automatiquement au retour de la connexion.</p>',
+ 'pr.2':'<span class="n">02 / MOBILE &amp; MESSAGERIE</span><h3>Pensé pour le téléphone</h3><p>Applications installables (PWA), applications Flutter, interfaces WhatsApp et vocales : nous rejoignons les utilisateurs sur les canaux qu’ils utilisent déjà chaque jour.</p>',
+ 'pr.3':'<span class="n">03 / MULTILINGUE</span><h3>Français, anglais, swahili</h3><p>Des interfaces rédigées dans la langue de la personne qui les utilise, pas traduites après coup.</p>',
+ 'pr.4':'<span class="n">04 / CONFORMITÉ</span><h3>Normes intégrées</h3><p>Comptabilité OHADA &amp; SYSCOHADA, traçabilité EUDR contre la déforestation, intégrité de la partie double et pistes d’audit inaltérables.</p>',
+ 'pr.5':'<span class="n">05 / OUVERT &amp; INTEROPÉRABLE</span><h3>Aucune dépendance</h3><p>Identité OpenID Connect, API REST documentées, PostgreSQL et déploiements conteneurisés que votre équipe peut maîtriser.</p>',
+ 'pr.6':'<span class="n">06 / ÉPROUVÉ SUR LE TERRAIN</span><h3>Conçu sur le terrain</h3><p>Nous remplaçons de vrais tableurs et de vrais cahiers, et avant d’automatiser un processus, nous nous asseyons avec les personnes qui le font tourner.</p>',
+ 'proc.eye':'Notre méthode','proc.lead':'Trois phases, des cycles courts et un logiciel fonctionnel à chaque étape. Notre nom est notre méthode.',
+ 'proc.1':'<div class="big">Tic</div><span class="ph mono">Découvrir · 1–2 semaines</span>\n        <p>Nous cartographions la façon dont le travail se fait réellement : les fichiers Excel, les formulaires papier, les groupes WhatsApp. Puis nous définissons « mieux » en chiffres.</p>\n        <ul><li>Entretiens terrain &amp; cartographie des processus</li><li>Modèle de données à partir de vos fichiers</li><li>Prototype cliquable</li></ul><span class="connector"></span>',
+ 'proc.2':'<div class="big">Tac</div><span class="ph mono">Construire · 4–12 semaines</span>\n        <p>Des versions hebdomadaires que votre équipe peut tester. Sécurité, synchronisation hors ligne et rôles sont pensés dès le premier sprint, pas ajoutés à la fin.</p>\n        <ul><li>Démos hebdomadaires sur de vrais appareils</li><li>CI/CD &amp; tests automatisés</li><li>Migration des données existantes</li></ul><span class="connector"></span>',
+ 'proc.3':'<div class="big">Flow</div><span class="ph mono">Déployer · en continu</span>\n        <p>Nous formons les utilisateurs, exploitons la plateforme à vos côtés et continuons de l’améliorer. Votre système grandit avec votre organisation.</p>\n        <ul><li>Formation sur site dans votre langue</li><li>Hébergement, supervision &amp; sauvegardes</li><li>Tableaux de bord KPI &amp; itérations</li></ul>',
+ 'vis.quote':'Chaque coopérative, clinique, transporteur et PME d’Afrique centrale et de l’Est équipés de <em>logiciels conçus pour eux</em>, par des gens qui les comprennent.',
+ 'vis.lead':'Nous construisons TicTac Solutions Group comme une plateforme pour la prochaine génération d’entreprises africaines. Chaque nouvelle entreprise du groupe démarre avec une infrastructure éprouvée : identité, paiements, synchronisation hors ligne et système de design. Ainsi, les fondateurs consacrent leur temps au problème plutôt qu’à la plomberie.',
+ 'rm.1':'<span class="y mono">Fondations</span><h4>Éprouvé dans les Kivu</h4><p>Plus de 30 systèmes livrés dans l’agriculture, la finance, la santé, la logistique et les services publics.</p>',
+ 'rm.2':'<span class="y mono">Aujourd’hui</span><h4>Des projets aux produits</h4><p>Transformer nos meilleures réalisations en SaaS multi-clients : comptabilité, stocks, traçabilité et flotte.</p>',
+ 'rm.3':'<span class="y mono">Ensuite</span><h4>Une infrastructure commune</h4><p>Une couche d’identité unique, des rails de mobile money et une plateforme de données sur lesquels chaque entreprise TicTac peut se brancher.</p>',
+ 'rm.4':'<span class="y mono">2030</span><h4>Un studio de startups régional</h4><p>De nouvelles entreprises TicTac lancées avec des fondateurs locaux en RDC, au Rwanda, au Burundi, en Ouganda et au-delà.</p>',
+ 'fp.h2':'Ancrés dans les Grands Lacs. Conçus pour toute l’Afrique.',
+ 'fp.lead':'Notre siège est à Goma, sur les rives du lac Kivu, et nous intervenons dans le Nord et le Sud-Kivu. Nos plateformes cloud permettent de déployer partout sur le continent ce qui fonctionne à Goma.',
+ 'city.1':'Siège · Nord-Kivu','city.2':'Déploiements · Sud-Kivu','city.3':'Programmes coopératifs &amp; terrain','city.4':'À distance','city.5':'Livraison cloud, sur tout le continent',
+ 'ct.eye':'Construisons ensemble','ct.h2':'Un processus encore sur papier ?',
+ 'ct.p':'Dites-nous ce qui ralentit votre organisation. Dès le premier échange, nous vous montrerons ce qu’un système TicTac pourrait remplacer.',
+ 'ct.loc':'Goma, Nord-Kivu, RD Congo',
+ 'f.name':'Nom','f.org':'Organisation','f.venture':'Quelle entreprise du groupe ?','f.msg':'Que devrions-nous construire ensemble ?',
+ 'f.send':'Envoyer le message','f.note':'Nous répondons sous deux jours ouvrables, en français ou en anglais.',
+ 'ft.about':'Un groupe d’innovation multi-entreprises qui propose des solutions d’automatisation digitale, de logistique, de tech à impact et d’IA &amp; data, conçues en Afrique, pour l’Afrique.',
+ 'ft.h1':'Entreprises','ft.h2':'Groupe','ft.h3':'Contact','ft.email':'Nous écrire','ft.partner':'Partenariats','ft.careers':'Carrières',
+ 'ft.copy':'© <span id="yr"></span> TicTac Solutions Group. Tous droits réservés.','ft.made':'Fabriqué à Goma, RD Congo 🇨🇩',
+};
+/* Strings matched by their English text: placeholders, select options, page meta */
+const FR_TXT={
+ 'Your full name':'Votre nom complet','Company, NGO, cooperative…':'Entreprise, ONG, coopérative…','you@company.com':'vous@entreprise.com',
+ 'Describe the process, the people involved and what success looks like.':'Décrivez le processus, les personnes concernées et ce à quoi ressemblerait la réussite.',
+ 'Not sure yet — advise me':'Je ne sais pas encore — conseillez-moi','TicTacFlow — software & automation':'TicTacFlow — logiciels & automatisation',
+ 'TicTac Logistics — mobility & supply chain':'TicTac Logistics — mobilité & approvisionnement','TicTac Impact — social & civic':'TicTac Impact — social & civique',
+ 'TicTac Labs — AI & data R&D':'TicTac Labs — R&D en IA & données','Partnership / investment':'Partenariat / investissement',
+};
+const UI={
+ en:{toLight:'Switch to light mode',toDark:'Switch to dark mode',visit:'Visit site',live:'Live',all:'All',search:'Search systems…',systems:'systems',showing:(a,b)=>`Showing ${a} of ${b} systems`,
+     empty:'No systems match that search, but we could build it. <a href="#contact" style="color:var(--accent-text)">Tell us about it →</a>',
+     title:'TicTac Solutions Group — Building the systems Africa runs on',
+     desc:'TicTac Solutions Group is a multi-venture innovation company from Goma, DR Congo, delivering digital automation, logistics, impact tech and AI & data solutions across Africa.',
+     mailSubj:'New project — ',menu:'Open menu'},
+ fr:{toLight:'Passer en mode clair',toDark:'Passer en mode sombre',visit:'Voir le site',live:'En ligne',all:'Tous',search:'Rechercher un système…',systems:'systèmes',showing:(a,b)=>`${a} système${a>1?'s':''} affiché${a>1?'s':''} sur ${b}`,
+     empty:'Aucun système ne correspond à cette recherche, mais nous pourrions le construire. <a href="#contact" style="color:var(--accent-text)">Parlez-nous-en →</a>',
+     title:'TicTac Solutions Group — Nous bâtissons les systèmes qui font tourner l’Afrique',
+     desc:'TicTac Solutions Group est un groupe d’innovation multi-entreprises basé à Goma, RD Congo, qui propose des solutions d’automatisation digitale, de logistique, de tech à impact et d’IA & data à travers l’Afrique.',
+     mailSubj:'Nouveau projet — ',menu:'Ouvrir le menu'},
+};
+const FR_SECTOR={'Agri & Value Chains':'Agriculture & filières','Finance & Accounting':'Finance & comptabilité','Commerce & Retail':'Commerce & distribution',
+ 'Logistics & Mobility':'Logistique & mobilité','Business Operations':'Gestion d’entreprise','Public Sector & Identity':'Secteur public & identité',
+ 'Water & Utilities':'Eau & services publics','Health':'Santé','Services & Community':'Services & communauté','Connectivity':'Connectivité','Digital Presence':'Présence numérique'};
+const FR_DIV={flow:'TicTacFlow',move:'Logistique',impact:'Impact',labs:'Labs'};
+const FR_PLACE={'DRC':'RDC','Central & West Africa':'Afrique centrale & de l’Ouest','Central Africa':'Afrique centrale','Francophone Africa':'Afrique francophone',
+ 'Lake Kivu':'Lac Kivu','Pan-African':'Panafricain','Institutional':'Institutionnel','Katana, South Kivu':'Katana, Sud-Kivu'};
+const FR_TAG={'Offline-first':'Hors ligne d’abord','Mobile + Web':'Mobile + web','Remote sensing':'Télédétection','Mobile money':'Mobile money','Offline sync':'Synchro hors ligne',
+ 'Analytics':'Analytique','French UI':'Interface en français','Web app':'Application web','Event-sourced':'Event sourcing','Multi-user':'Multi-utilisateurs',
+ 'Booking':'Réservation','Booking engine':'Moteur de réservation','KPI engine':'Moteur de KPI','e-Health':'e-Santé','Multi-tenant':'Multi-clients','Geospatial':'Géospatial',
+ 'Epidemiology':'Épidémiologie','Dashboards':'Tableaux de bord','Marketplace':'Place de marché','Security':'Sécurité','Privacy':'Confidentialité',
+ 'Access control':'Contrôle d’accès','Static site':'Site statique','i18n EN/FR':'Bilingue EN/FR','IoT':'IoT'};
+const FR_P={
+ 'BeanPath':'Traçabilité de la ferme au torréfacteur pour les coopératives de café et de cacao : enregistrement des producteurs, réception des cerises, traitement des lots, classement qualité, conformité EUDR et portails de traçabilité pour les acheteurs. Hors ligne d’abord, sur mobile et web.',
+ 'promptCompta':'SaaS comptable multi-clients OHADA / SYCEBNL pour comptables, caissiers et directeurs. La partie double, la hiérarchie des comptes et l’inaltérabilité des écritures sont garanties au niveau de la base de données.',
+ 'AgriSight':'Une plateforme B2B d’intelligence agricole qui utilise l’imagerie satellite pour suivre les cultures et les terres agricoles à grande échelle.',
+ 'KAWA-PESA':'Un assistant IA de santé financière pour les petits producteurs de café, accessible par la voix et WhatsApp. Il montre aux producteurs des prix et un historique de paiements transparents et leur permet d’épargner via le mobile money.',
+ 'CO3DATA':'Une base de données sécurisée et utilisable hors ligne pour les coopératives de café et de cacao : membres, données genre et jeunesse, finances vérifiables, questionnaires dynamiques et tableaux de bord KPI.',
+ 'CoopManager':'Un annuaire et une plateforme d’analyse bilingues pour les coopératives caféières, avec un réseau d’acheteurs et des outils de géolocalisation des parcelles pour l’EUDR.',
+ 'AVUDS Compta':'Comptabilité en partie double en ligne pour une ONG présente dans plusieurs villes et départements (Finance, Logistique, RH), selon le plan comptable SYSCOHADA.',
+ 'Heritage Asset Manager':'Gestion financière de commerces, entrepôts, appartements, activités agricoles et équipements : actifs, transactions et personnel. Proposé en SaaS avec un essai gratuit de 30 jours.',
+ 'AgriTracker Patrimoine':'Un seul écran affiche tous les revenus et dépenses attendus du mois, pour que les propriétaires n’aient plus à suivre leurs loyers, exploitations et employés dans des cahiers.',
+ 'Inter-Diesel':'Stocks, ventes, crédit client, transferts et caisse pour trois magasins. Les ventes fonctionnent sans internet et se synchronisent au retour du réseau. S’installe sur Android et Windows.',
+ 'Boutique':'SaaS de gestion de stock multi-clients pour boutiques de vêtements. Le stock repose sur un registre en ajout seul : chaque mouvement est traçable.',
+ 'JPS Dieu Merci':'Remplace quatre classeurs Excel (facturation, transport, distribution et abonnements, suivi des paiements) par une seule application.',
+ 'AutoFlotte':'Gestion de flotte pour entreprises de logistique : véhicules, missions, carburant, entretien et péages, avec des tableaux de marge qui révèlent le camion le plus rentable.',
+ 'TicketNavigator':'Billetterie maritime en ligne : les passagers consultent les trajets et horaires et réservent leur place ; les opérateurs gèrent compagnies, bateaux et itinéraires.',
+ 'KivuShip':'Une application mobile multiplateforme pour les services de transport et d’expédition dans la région du Kivu.',
+ 'ARYV Tower PMS':'Gestion hôtelière et réservation unifiée pour un immeuble mixte (24 chambres, restaurant, club et terrasse) : calendrier des chambres, séjours de jour, arrivées et départs.',
+ 'ChantierMobile':'ERP de chantier : suivi de projets, personnel, contrôle financier, logistique des matériaux, devis, achats et recettes.',
+ 'TicTacFlow Recruit':'Une plateforme de recrutement évolutive : offres d’emploi, suivi des candidats, candidatures et processus d’embauche.',
+ 'FikiriID':'Le fournisseur d’identité central de l’écosystème FIKIRI. Les utilisateurs s’inscrivent une seule fois et accèdent à toutes les plateformes via un serveur OpenID Connect (OAuth 2.0 + PKCE) qui gère personnes, organisations et biens.',
+ 'Permit Management':'Délivrance et suivi numériques des permis, conteneurisés pour un déploiement fiable sur site ou dans le cloud.',
+ 'Posteoffice':'Une plateforme de services postaux avec traitement des tâches en arrière-plan, stockage objet et manifestes Kubernetes de production.',
+ 'Yme Jibu':'Une plateforme d’exploitation et de maintenance hors ligne d’abord pour le réseau d’eau potable Mugunga–Lac Vert. Elle remplace cinq classeurs Excel par sept fiches terrain mobiles, un moteur de KPI et un tableau de bord en direct.',
+ 'CongoCSPC':'Surveillance multi-hôpitaux des maladies chroniques. Les patients saisissent chaque jour leurs mesures (tension, glycémie) et les soignants les suivent à distance.',
+ 'EBO-SHIELD':'Intelligence sanitaire spatio-temporelle pour anticiper la logistique et le déploiement de la riposte Ebola, développée avec des experts en IA et en santé publique.',
+ 'EbolaTrack':'Un outil web léger de suivi des cas et de la riposte en période d’épidémie.',
+ 'KivuKazi':'Une place de marché de services à la demande qui met en relation les ménages avec des travailleurs locaux vérifiés pour le lavage auto, la blanchisserie et le ménage, à domicile.',
+ 'Kazi B2B':'La couche opérationnelle des services physiques : elle relie les entreprises à des prestataires vérifiés pour la gestion des locaux, la sécurité, la logistique et la maintenance.',
+ 'KivuSafe':'Une plateforme respectueuse de la vie privée pour signaler des incidents, vérifier des biens et diffuser des alertes de sécurité communautaire.',
+ 'EAZY KONNECT':'Distribution de vouchers Wi-Fi via Starlink pour les quartiers mal desservis, avec portail captif, intégration MikroTik et console d’administration.',
+ 'GateSecure':'Automatisation de l’accès aux portails résidentiels à Goma : matériel connecté et contrôle depuis le mobile.',
+ 'Café Kivu Congo':'Un site bilingue optimisé pour le référencement pour une entreprise de transformation du café, avec modes clair et sombre et un design accessible pensé pour le mobile.',
+ 'SCOOP-CA Maendeleo':'Site web et gestion des actualités pour une coopérative de café Arabica, mis à jour directement par ses administrateurs.',
+ 'DasBlog':'Une plateforme de blog extensible avec authentification, commentaires, newsletters, statistiques et prise en charge de l’anglais, du français et de l’espagnol.',
+};
+const MQ={en:['Digital automation','Impact tech','AI & data','Offline-first','Coffee & cocoa traceability','OHADA accounting','Fleet logistics','Public health intelligence','Mobile money','Identity & SSO','Satellite analytics','Water utilities','WhatsApp AI','Starlink connectivity'],
+ fr:['Automatisation digitale','Tech à impact','IA & data','Hors ligne d’abord','Traçabilité café & cacao','Comptabilité OHADA','Logistique de flotte','Veille sanitaire','Mobile money','Identité & SSO','Analyse satellitaire','Réseaux d’eau','IA sur WhatsApp','Connectivité Starlink']};
+
+/* ---------- I18N: ENGINE ---------- */
+let lang='en';
+const EN={};document.querySelectorAll('[data-i18n]').forEach(el=>{if(!(el.dataset.i18n in EN))EN[el.dataset.i18n]=el.innerHTML});
+const txtEls=[...document.querySelectorAll('[placeholder],option')].map(el=>({el,en:el.hasAttribute('placeholder')?el.placeholder:el.textContent}));
+const L=k=>UI[lang][k];
+const tr=(map,v)=>lang==='fr'&&map[v]?map[v]:v;
+
+/* ---------- RENDER ---------- */
+const sectors=[...new Set(P.map(p=>p.s))];
+document.querySelectorAll('[data-count]').forEach(el=>el.dataset.target=el.dataset.count==='systems'?P.length:sectors.length);
+const filtersEl=document.getElementById('filters'),grid=document.getElementById('projects'),countTxt=document.getElementById('countTxt');
+let active='All',q='';
+const pin='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/></svg>';
+filtersEl.innerHTML=`<span id="chips" style="display:contents"></span><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search"></label>`;
+const chipsEl=document.getElementById('chips'),qEl=document.getElementById('q');
+function renderChips(){
+  const fl=[['All',P.length],...sectors.map(s=>[s,P.filter(p=>p.s===s).length])];
+  chipsEl.innerHTML=fl.map(([s,n])=>`<button class="chip${s===active?' on':''}" data-f="${s}">${s==='All'?L('all'):tr(FR_SECTOR,s)}<sup>${n}</sup></button>`).join('');
+  qEl.placeholder=L('search');qEl.setAttribute('aria-label',L('search'));
+}
+const desc=p=>lang==='fr'&&FR_P[p.n]?FR_P[p.n]:p.t;
+function render(){
+  const list=P.filter(p=>(active==='All'||p.s===active)&&(!q||[p.n,p.t,FR_P[p.n]||'',p.s,FR_SECTOR[p.s]||'',p.k.join(' '),p.pl].join(' ').toLowerCase().includes(q)));
+  const showFeat=active==='All'&&!q;
+  grid.innerHTML=list.length?list.map(p=>`<article class="proj${showFeat&&p.f?' feature':''}" style="--c:${DIV[p.d].c}">
+    <div class="meta"><span class="sector">${tr(FR_SECTOR,p.s)} · ${lang==='fr'?FR_DIV[p.d]:DIV[p.d].n}</span><span class="place">${pin}${tr(FR_PLACE,p.pl)}</span></div>
+    <h3>${p.n}${p.u?`<span class="is-live" title="${L('live')}"><i></i>${L('live')}</span>`:''}</h3><p>${desc(p)}</p><div class="foot"><div class="stack">${p.k.map(k=>`<span>${tr(FR_TAG,k)}</span>`).join('')}</div>${p.u?`<a class="visit" href="${p.u}" target="_blank" rel="noopener" aria-label="${L('visit')}: ${p.n}">${L('visit')}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M9 7h8v8"/></svg></a>`:''}</div></article>`).join('')
+    :`<div class="empty">${L('empty')}</div>`;
+  countTxt.textContent=L('showing')(list.length,P.length);
+}
+filtersEl.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;active=b.dataset.f;chipsEl.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));render()});
+qEl.addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
+
+/* ---------- THEME ---------- */
+const themeBtn=document.getElementById('themeBtn');
+const curTheme=()=>document.documentElement.getAttribute('data-theme')==='light'?'light':'dark';
+function syncTheme(){
+  const t=curTheme();
+  document.querySelector('meta[name=theme-color]').content=t==='light'?'#F7F3EC':'#070B14';
+  themeBtn.setAttribute('aria-label',t==='light'?L('toDark'):L('toLight'));
+  themeBtn.setAttribute('aria-pressed',t==='light');
+}
+function setTheme(t,save){
+  document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');syncTheme();
+  if(save){try{localStorage.setItem('tictac-theme',curTheme())}catch(e){}}
+}
+themeBtn.addEventListener('click',()=>setTheme(curTheme()==='light'?'dark':'light',true));
+try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',e=>{let saved=null;try{saved=localStorage.getItem('tictac-theme')}catch(_){}if(!saved)setTheme(e.matches?'light':'dark',false)})}catch(e){}
+
+/* ---------- APPLY LANGUAGE ---------- */
+function setLang(l,save){
+  lang=l==='fr'?'fr':'en';
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;el.innerHTML=lang==='fr'&&FR[k]!=null?FR[k]:EN[k]});
+  txtEls.forEach(({el,en})=>{const v=tr(FR_TXT,en.replace(/&amp;/g,'&'));el.hasAttribute('placeholder')?el.placeholder=v:el.textContent=v});
+  document.title=L('title');document.querySelector('meta[name=description]').content=L('desc');
+  document.getElementById('menuBtn').setAttribute('aria-label',L('menu'));
+  document.querySelectorAll('.v-count').forEach(el=>{const n=P.filter(p=>p.d===el.dataset.div).length;el.textContent=n?String(n).padStart(2,'0')+' '+(n===1?L('systems').slice(0,-1):L('systems')):''});
+  document.getElementById('marquee').innerHTML=[...MQ[lang],...MQ[lang]].map(m=>`<span>${m}</span>`).join('');
+  const yr=document.getElementById('yr');if(yr)yr.textContent=new Date().getFullYear();
+  document.querySelectorAll('.lang button').forEach(b=>{const on=b.dataset.lang===lang;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  renderChips();render();syncTheme();
+  if(save){try{localStorage.setItem('tictac-lang',lang)}catch(e){}
+    try{const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u)}catch(e){}}
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang,true)));
+(function(){let l=null;
+  try{l=new URLSearchParams(location.search).get('lang')}catch(e){}
+  if(!l)try{l=localStorage.getItem('tictac-lang')}catch(e){}
+  if(!l)l=(navigator.languages&&navigator.languages[0]||navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
+  setLang(l,false);
+})();
+
+
+/* ---------- CLOCK ---------- */
+const ticks=document.getElementById('ticks');let t='';
+for(let i=0;i<60;i++){const a=i*6*Math.PI/180,big=i%5===0,r1=big?246:252,r2=262;
+ t+=`<line x1="${300+r1*Math.sin(a)}" y1="${300-r1*Math.cos(a)}" x2="${300+r2*Math.sin(a)}" y2="${300-r2*Math.cos(a)}" stroke="${big?'rgba(244,239,232,.55)':'rgba(244,239,232,.18)'}" stroke-width="${big?2:1}"/>`}
+ticks.innerHTML=t;
+const hand=document.getElementById('hand'),arcP=document.getElementById('arcP'),clockTxt=document.getElementById('clockTxt'),C=2*Math.PI*232;
+let turns=0,last=-1;
+function tick(){
+  const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Africa/Lubumbashi'}));
+  const s=d.getSeconds(); if(s<last)turns++; last=s;
+  hand.style.transform=`rotate(${(turns*60+s)*6}deg)`;
+  arcP.setAttribute('stroke-dasharray',`${C*(s/60)} ${C}`);
+  clockTxt.textContent=`GOMA · ${d.toTimeString().slice(0,8)} CAT`;
+}
+tick();setInterval(tick,1000);
+
+/* ---------- MAP DOTS ---------- */
+let dots='';for(let x=12;x<500;x+=16)for(let y=12;y<460;y+=16){const dx=(x-234)/260,dy=(y-200)/240;if(dx*dx+dy*dy<1.05&&Math.sin(x*.07)*Math.cos(y*.05)>-.55)dots+=`<circle cx="${x}" cy="${y}" r="1.4" fill="rgba(244,239,232,.14)"/>`}
+document.getElementById('dots').innerHTML=dots;
+
+/* ---------- NAV / REVEAL / COUNTERS ---------- */
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>20),{passive:true});
+
+/* ---------- ACTIVE MENU ITEM WHILE SCROLLING ---------- */
+(function(){
+  const navLinks=[...document.querySelectorAll('#links a[href^="#"]')];
+  const targets=navLinks.map(a=>({a,sec:document.querySelector(a.getAttribute('href'))})).filter(t=>t.sec);
+  let ticking=false;
+  function update(){
+    ticking=false;
+    const line=innerHeight*0.35;                 // a section is "current" once its top passes 35% of the screen
+    let current=null;
+    for(const t of targets){ if(t.sec.getBoundingClientRect().top<=line) current=t; }
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-2) current=targets[targets.length-1]||current; // reached the bottom
+    navLinks.forEach(a=>{const on=current&&current.a===a;a.classList.toggle('active',on);on?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current')});
+  }
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
+  addEventListener('resize',update);
+  update();
+})();
+const menuBtn=document.getElementById('menuBtn'),links=document.getElementById('links');
+menuBtn.onclick=()=>{const o=links.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o)};
+links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.querySelectorAll('[data-target]').forEach(el=>{const tgt=+el.dataset.target;let n=0;const step=()=>{n+=Math.max(1,Math.ceil(tgt/30));el.textContent=n>=tgt?tgt+(el.dataset.count==='systems'?'+':''):n;if(n<tgt)requestAnimationFrame(step)};setTimeout(step,600)});
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* ---------- CONTACT (mailto fallback) ---------- */
+document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);
+  const body=`Name: ${f.get('name')}\nOrganisation: ${f.get('org')}\nEmail: ${f.get('email')}\nVenture: ${f.get('venture')}\n\n${f.get('msg')}`;
+  location.href=`mailto:hello@tictacsolutions.com?subject=${encodeURIComponent(L('mailSubj')+(f.get('org')||f.get('name')))}&body=${encodeURIComponent(body)}`;});
+</script>
+</body>
+</html>
