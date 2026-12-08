@@ -34,13 +34,13 @@ brand/              the full logo kit: SVG masters and key PNGs, for print and d
 
 **Contact email.** `hello@tictacsolutions.com` is a placeholder. Search for it in `index.html` and replace every occurrence with the real address.
 
-## Publishing on GitHub Pages
+## Hosting on Vercel
 
-1. In the repository, open **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**, branch `main`, folder `/ (root)`, and save.
-3. After a minute the site is live at `https://monsieurpapa.github.io/tictacsolutions/`.
+The repository is connected to the Vercel project **v0-tictacsolutions-website** (tictacsolutions.vercel.app). Every push to `main` deploys the live site, and every pull request gets its own preview link.
 
-`404.html` links to `/tictacsolutions/…`, which matches that address. If you later use your own domain (for example `tictacsolutions.com`), add it under Settings → Pages → Custom domain and change those links in `404.html` to start with `/` instead.
+`vercel.json` tells Vercel this is a plain static site: no framework, no install, no build, files served as they are from the repository root. Keep it: without it, Vercel falls back to the project's old Next.js preset and the deploy fails with "No Next.js version detected".
+
+To use your own domain (for example `tictacsolutions.com`), add it in the Vercel project under Settings → Domains.
 
 ## Brand
 
